@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>CUET Biology 2026 · Mock Test 2 · Hard Level</title>
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #0f172a;
+      overflow-x: hidden;
+      transition: background 0.2s, color 0.2s;
+    }
+    /* Dark mode variables */
+    body.dark {
+      background: #0b1120;
+      color: #e2e8f0;
+    }
+    body.dark .card-modern {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body.dark .card-header {
+      background: #1e293b;
+      border-bottom-color: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .option-item {
+      background: #0f172a;
+      border-color: #334155;
+      color: #e2e8f0;
+    }
+    body.dark .option-item.active-opt {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+    body.dark .q-text {
+      background: #1e293b;
+      border-left-color: #f59e0b;
+      color: #f8fafc;
+    }
+    body.dark .pal-num {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    body.dark .analysis-box {
+      background: #0f172a;
+    }
+    :root {
+      --nta-primary: #0b3b3f;
+      --nta-accent: #e67e22;
+      --nta-success: #10b981;
+      --nta-danger: #ef4444;
+      --nta-gold: #fbbf24;
+    }
+    .loading-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(12px);
+      z-index: 2000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .loader-spinner {
+      width: 56px; height: 56px; border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid var(--nta-accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .app-header {
+      background: linear-gradient(135deg, #062c30 0%, #0f4e54 100%);
+      padding: 12px 20px; display: flex; justify-content: space-between;
+      align-items: center; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo i { font-size: 1.8rem; color: #facc15; }
+    .logo h2 { font-size: 1.1rem; color: white; font-weight: 700; }
+    .badge-user {
+      background: #1e6b66; padding: 6px 14px; border-radius: 40px;
+      font-size: 0.8rem; font-weight: 600; color: white;
+    }
+    .version-tag {
+      font-size: 0.7rem; background: #1e6b66; border-radius: 20px;
+      padding: 2px 10px; color: #ffe6b3; margin-left: 8px;
+    }
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    .card-modern {
+      background: white; border-radius: 32px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      border: 1px solid #eef2ff; overflow: hidden;
+      margin-bottom: 20px; transition: transform 0.1s ease;
+    }
+    .card-header {
+      padding: 18px 20px; background: white;
+      border-bottom: 1px solid #eef2ff; font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .welcome-hero { text-align: center; padding: 28px 20px; }
+    .welcome-hero i { font-size: 4rem; color: var(--nta-primary); background: #dcfce7; padding: 20px; border-radius: 60px; }
+    .input-group {
+      background: #f1f5f9; border-radius: 60px; padding: 4px 18px;
+      display: flex; align-items: center; margin: 20px 0;
+      border: 1px solid #e2e8f0;
+    }
+    .input-group input {
+      border: none; background: transparent; padding: 14px 12px;
+      font-size: 1rem; flex: 1; outline: none; font-weight: 500;
+    }
+    .btn-block {
+      width: 100%; padding: 16px; border-radius: 60px; font-weight: 700;
+      font-size: 1rem; margin-top: 12px; border: none;
+      background: var(--nta-primary); color: white; cursor: pointer;
+      transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .btn-block:active { transform: scale(0.97); }
+    .btn-outline { background: white; border: 1.5px solid #cbd5e1; color: #1e293b; }
+    body.dark .btn-outline { background: #1e293b; border-color: #475569; color: #f1f5f9; }
+    .flex-btns { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+    .flex-btns button { flex: 1; margin-top: 0; }
+    .question-panel { padding: 20px; }
+    .q-text {
+      font-size: 1.25rem; font-weight: 600; line-height: 1.4;
+      background: #fef9e3; padding: 20px; border-radius: 28px;
+      margin: 16px 0; border-left: 6px solid var(--nta-accent);
+    }
+    .option-item {
+      background: #f9fafc; border-radius: 20px; padding: 14px 18px;
+      margin-bottom: 12px; display: flex; align-items: center; gap: 16px;
+      border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.15s;
+    }
+    .option-item.active-opt {
+      background: #e6f7ec; border-color: var(--nta-primary);
+      border-left: 5px solid var(--nta-primary);
+    }
+    .opt-letter {
+      font-weight: 800; background: white; width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .action-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; margin-bottom: 12px;
+    }
+    .action-btn {
+      flex: 1; padding: 14px 8px; border-radius: 50px; background: #f1f5f9;
+      border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .primary-btn { background: var(--nta-primary); color: white; }
+    .warning-btn { background: #fef3c7; color: #b45309; }
+    .hint-btn { background: #e0f2fe; color: #0369a1; }
+    .timer-circle {
+      background: #0f172a; padding: 8px 20px; border-radius: 60px;
+      font-family: monospace; font-size: 1.5rem; font-weight: 800;
+      color: #facc15; letter-spacing: 1px;
+    }
+    .palette-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px;
+    }
+    .pal-num {
+      background: #f1f5f9; border-radius: 14px; aspect-ratio: 1/1;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; cursor: pointer; transition: 0.1s;
+    }
+    .pal-answered { background: #10b981; color: white; }
+    .pal-marked { background: #f59e0b; color: white; }
+    .pal-visited { background: #94a3b8; color: white; }
+    .pal-current { border: 3px solid var(--nta-primary); background: #e0e7ff; transform: scale(1.02); }
+    .hidden { display: none !important; }
+    .legend {
+      display: flex; justify-content: space-evenly; padding: 12px;
+      border-top: 1px solid #eef2ff; font-size: 0.75rem;
+    }
+    .legend-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+    .analysis-box {
+      background: #eef2ff; border-radius: 24px; padding: 12px; margin: 12px;
+    }
+    .instruction-note {
+      background: #fff8e7; border-left: 4px solid var(--nta-accent);
+      padding: 12px 16px; margin: 12px 0; border-radius: 20px; font-size: 0.8rem;
+    }
+    .dark-toggle {
+      background: rgba(255,255,255,0.15); border: none; color: white;
+      padding: 8px 12px; border-radius: 40px; font-size: 1.2rem; cursor: pointer;
+    }
+    @media (max-width: 480px) {
+      .timer-circle { font-size: 1.2rem; padding: 6px 14px; }
+      .q-text { font-size: 1.1rem; }
+      .btn-block { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loadingOverlay" class="loading-overlay hidden">
+  <div class="loader-spinner"></div>
+  <div class="loader-text" id="loadingMessage" style="color:white; margin-top:20px;">Processing...</div>
+</div>
+
+<div class="app-header">
+  <div class="logo"><i class="fas fa-dna"></i><h2>CUET Biology 2026 <span class="version-tag"><i class="fas fa-bolt"></i> Mock 2 · Hard</span></h2></div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <button id="darkModeToggle" class="dark-toggle" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
+    <div class="badge-user" id="headerNameDisplay"><i class="fas fa-id-card"></i> Candidate</div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Welcome Panel -->
+  <div id="welcomePanel" class="card-modern">
+    <div class="welcome-hero">
+      <i class="fas fa-leaf"></i>
+      <h2 style="margin: 16px 0;">NTA CUET Biology 2026<br>Hard Level Mock Test 2 (Latest Syllabus)</h2>
+      <p style="color:#475569;"> 40 MCQs | +5 / -1 | 60 Min | Zoology · Botany · Genetics · Human Physiology</p>
+      <div class="input-group"><i class="fas fa-user-pen"></i><input type="text" id="candidateNameField" placeholder="Enter Roll No. / Name" autocomplete="off"></div>
+      <button id="proceedToInstBtn" class="btn-block"><i class="fas fa-arrow-right"></i> Start Examination</button>
+      <div class="flex-btns">
+        <button id="viewLiveLeaderboardBtn" class="btn-block btn-outline"><i class="fas fa-trophy"></i> Leaderboard</button>
+        <button id="quickStatsBtn" class="btn-block btn-outline"><i class="fas fa-chart-line"></i> My Stats</button>
+        <button id="dailyChallengeBtn" class="btn-block btn-outline"><i class="fas fa-calendar-alt"></i> Daily</button>
+      </div>
+      <div id="resumeSection" class="hidden" style="margin-top: 16px;">
+        <button id="resumeMockBtn" class="btn-block" style="background:#d97706;"><i class="fas fa-play-circle"></i> Resume Previous Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div id="instructionsPanel" class="card-modern hidden">
+    <div class="card-header"><i class="fas fa-circle-info"></i> Exam Guidelines (Biology Hard 2.0)</div>
+    <div style="padding: 20px;">
+      <ul style="margin-left: 20px; line-height: 1.8;">
+        <li><i class="fas fa-check-circle" style="color:#10b981;"></i> 40 Biology questions: Cell Biology, Genetics, Physiology, Ecology, Biotechnology</li>
+        <li><i class="fas fa-ban"></i> Negative Marking: -1 per wrong | +5 correct</li>
+        <li><i class="fas fa-mobile-screen-button"></i> Swipe left/right · touch optimized</li>
+        <li><i class="fas fa-lightbulb"></i> Detailed hints & concept explanations</li>
+        <li><i class="fas fa-stopwatch"></i> Strict 60 min timer · Auto-submit</li>
+        <li><i class="fas fa-chart-simple"></i> Sectional analysis, CSV/PDF export, Dark mode</li>
+      </ul>
+      <div class="action-row" style="margin-top: 24px;">
+        <button id="confirmStartExam" class="action-btn primary-btn">I Agree & Start</button>
+        <button id="backToWelcomeBtn" class="action-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Test Panel -->
+  <div id="testPanel" class="hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <span style="background:white; padding: 8px 16px; border-radius: 60px; font-weight:600;"><i class="fas fa-list"></i> Q <span id="currentQno">1</span>/40</span>
+      <div class="timer-circle" id="liveTimer">60:00</div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header">
+        <span><i class="fas fa-question-circle"></i> Biology Problem</span>
+        <span><span id="categoryBadge" style="background:#eef2ff; padding:4px 12px; border-radius:40px; font-size:0.7rem;">Botany</span>
+        <span id="difficultyBadge" style="background:#fef3c7; margin-left:8px; padding:4px 12px; border-radius:40px; font-size:0.7rem;"> Hard</span></span>
+      </div>
+      <div class="question-panel">
+        <div id="questionText" class="q-text">Loading...</div>
+        <div id="optionsList"></div>
+        <div class="action-row">
+          <button id="prevQMobile" class="action-btn"><i class="fas fa-chevron-left"></i> Prev</button>
+          <button id="nextQMobile" class="action-btn">Next <i class="fas fa-chevron-right"></i></button>
+          <button id="markReviewMobile" class="action-btn warning-btn"><i class="fas fa-flag"></i> Mark</button>
+          <button id="hintBtnMobile" class="action-btn hint-btn"><i class="fas fa-lightbulb"></i> Hint</button>
+          <button id="clearMobile" class="action-btn"><i class="fas fa-eraser"></i> Clear</button>
+        </div>
+        <button id="saveAndNextMobile" class="btn-block primary-btn" style="margin-top:6px;"><i class="fas fa-save"></i> Save & Next</button>
+      </div>
+    </div>
+    <div class="card-modern">
+      <div class="card-header"> Question Palette & Smart Analytics</div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><span class="legend-color" style="background:#10b981;"></span> Answered</span>
+        <span><span class="legend-color" style="background:#f59e0b;"></span> Marked</span>
+        <span><span class="legend-color" style="background:#94a3b8;"></span> Visited</span>
+      </div>
+      <div class="analysis-box" id="livePerformanceBox">
+        <i class="fas fa-chart-line"></i> Attempted: <span id="attemptCount">0</span> | Accuracy trend: <span id="trendMsg">—</span> | Unanswered: <span id="unansweredCount">40</span>
+      </div>
+      <div style="padding: 16px;">
+        <button id="finalSubmitTestBtn" class="btn-block" style="background: #dc2626;"><i class="fas fa-check-double"></i> Submit Exam</button>
+        <button id="pauseSaveBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-pause-circle"></i> Save Progress</button>
+        <button id="fullScreenBtn" class="btn-block btn-outline" style="margin-top:8px;"><i class="fas fa-expand"></i> Focus Mode</button>
+        <div class="flex-btns" style="margin-top:12px;">
+          <button id="quickNavBtn" class="action-btn"><i class="fas fa-random"></i> Unanswered</button>
+          <button id="jumpMarkedBtn" class="action-btn"><i class="fas fa-flag"></i> Marked</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Panel -->
+  <div id="resultPanel" class="card-modern hidden"></div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzKijs7GH1pFQbFGkORpx6ubABmsXXDX271GVrxIEeKX3qZsLGd7Fbb5XNrDjOnki87/exec';
+    
+    // ---------- 40 HARD BIOLOGY QUESTIONS (Latest Syllabus, PYQ style) ----------
+    const FULL_QUESTION_SET = [
+      { text: "Which of the following statements about Photosystem II is correct?", opts: ["It absorbs light at 700 nm", "It is involved in cyclic photophosphorylation", "It produces oxygen by photolysis of water", "It reduces NADP directly"], correct: 2, correctAns: "It produces oxygen by photolysis of water", explanation: "PS II (P680) splits water  O, H, e", cat: "Plant Physiology", hint: "Water splitting" },
+      { text: "In glycolysis, substrate-level phosphorylation occurs at:", opts: ["2 steps", "3 steps", "1 step", "4 steps"], correct: 0, correctAns: "2 steps", explanation: "Occurs at 1,3-BPG  3-PGA and PEP  Pyruvate", cat: "Biochemistry", hint: "ATP directly formed" },
+      { text: "Which hormone promotes cell elongation in plants?", opts: ["Cytokinin", "Auxin", "ABA", "Ethylene"], correct: 1, correctAns: "Auxin", explanation: "Auxin causes cell elongation", cat: "Plant Hormones", hint: "Phototropism" },
+      { text: "Assertion: DNA replication is semi-conservative. Reason: Each new DNA has one old and one new strand.", opts: ["Both true, reason correct", "Both true, reason incorrect", "A true, R false", "Both false"], correct: 0, correctAns: "Both true, reason correct", explanation: "Meselson-Stahl experiment proves semi-conservative replication", cat: "Molecular Biology", hint: "Meselson-Stahl" },
+      { text: "Which enzyme is responsible for unwinding DNA?", opts: ["Ligase", "Polymerase", "Helicase", "Primase"], correct: 2, correctAns: "Helicase", explanation: "Helicase breaks hydrogen bonds", cat: "Genetics", hint: "Opening zipper" },
+      { text: "In humans, fertilization occurs in:", opts: ["Uterus", "Cervix", "Ampulla of fallopian tube", "Vagina"], correct: 2, correctAns: "Ampulla of fallopian tube", explanation: "Fertilization happens in ampullary region", cat: "Human Reproduction", hint: "Middle region" },
+      { text: "Which of the following is a C4 plant?", opts: ["Wheat", "Rice", "Maize", "Pea"], correct: 2, correctAns: "Maize", explanation: "Maize uses Hatch-Slack pathway", cat: "Plant Physiology", hint: "High efficiency plant" },
+      { text: "Which blood group is universal recipient?", opts: ["O", "AB", "A", "B"], correct: 1, correctAns: "AB", explanation: "AB has no anti-A or anti-B antibodies", cat: "Human Physiology", hint: "No antibodies" },
+      { text: "Which gas is used in modified atmosphere storage?", opts: ["Oxygen", "Nitrogen", "Hydrogen", "Methane"], correct: 1, correctAns: "Nitrogen", explanation: "Nitrogen slows respiration", cat: "Biotechnology", hint: "Prevent oxidation" },
+      { text: "Which phase shows crossing over?", opts: ["Prophase I", "Metaphase I", "Anaphase I", "Telophase I"], correct: 0, correctAns: "Prophase I", explanation: "Crossing over occurs in pachytene stage", cat: "Cell Biology", hint: "Pachytene" },
+      { text: "Which vitamin deficiency causes scurvy?", opts: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], correct: 1, correctAns: "Vitamin C", explanation: "Vitamin C deficiency  bleeding gums", cat: "Nutrition", hint: "Citrus fruits" },
+      { text: "Operon model was proposed by:", opts: ["Watson & Crick", "Jacob & Monod", "Mendel", "Darwin"], correct: 1, correctAns: "Jacob & Monod", explanation: "Lac operon model", cat: "Genetics", hint: "Gene regulation" },
+      { text: "Which organelle is called 'suicide bag'?", opts: ["Ribosome", "Lysosome", "Golgi", "Mitochondria"], correct: 1, correctAns: "Lysosome", explanation: "Lysosomes contain hydrolytic enzymes", cat: "Cell Biology", hint: "Digestive enzymes" },
+      { text: "Which structure connects placenta to fetus?", opts: ["Amnion", "Umbilical cord", "Chorion", "Yolk sac"], correct: 1, correctAns: "Umbilical cord", explanation: "Umbilical cord connects fetus", cat: "Embryology", hint: "Nutrient transfer" },
+      { text: "Which enzyme converts RNA  DNA?", opts: ["DNA polymerase", "RNA polymerase", "Reverse transcriptase", "Ligase"], correct: 2, correctAns: "Reverse transcriptase", explanation: "Reverse transcription", cat: "Molecular Biology", hint: "Retrovirus" },
+      { text: "Hardy-Weinberg principle relates to:", opts: ["Mutation", "Evolution", "Genetic equilibrium", "Selection"], correct: 2, correctAns: "Genetic equilibrium", explanation: "Describes allele frequency stability", cat: "Evolution", hint: "No evolution condition" },
+      { text: "Which disease is caused by deficiency of insulin?", opts: ["Diabetes mellitus", "Diabetes insipidus", "Thyroid disorder", "Anemia"], correct: 0, correctAns: "Diabetes mellitus", explanation: "Insulin regulates glucose", cat: "Human Physiology", hint: "Blood sugar" },
+      { text: "Which molecule carries amino acids to ribosome?", opts: ["mRNA", "rRNA", "tRNA", "DNA"], correct: 2, correctAns: "tRNA", explanation: "tRNA brings amino acids", cat: "Molecular Biology", hint: "Adapter" },
+      { text: "Which structure is present only in plant cells?", opts: ["Ribosome", "Cell wall", "Mitochondria", "Nucleus"], correct: 1, correctAns: "Cell wall", explanation: "Cell wall unique to plants", cat: "Botany", hint: "Cellulose" },
+      { text: "Which process produces most ATP?", opts: ["Glycolysis", "Krebs cycle", "Electron transport chain", "Fermentation"], correct: 2, correctAns: "Electron transport chain", explanation: "ETC produces ~34 ATP", cat: "Bioenergetics", hint: "Oxidative phosphorylation" },
+      { text: "Which hormone regulates sleep cycle?", opts: ["Insulin", "Melatonin", "Thyroxine", "Adrenaline"], correct: 1, correctAns: "Melatonin", explanation: "Controls circadian rhythm", cat: "Endocrinology", hint: "Pineal gland" },
+      { text: "Which immunity is developed after vaccination?", opts: ["Passive", "Innate", "Active", "Artificial passive"], correct: 2, correctAns: "Active", explanation: "Body produces antibodies", cat: "Immunology", hint: "Memory cells" },
+      { text: "Which element is central in chlorophyll?", opts: ["Fe", "Mg", "Cu", "Zn"], correct: 1, correctAns: "Mg", explanation: "Mg at center", cat: "Plant Physiology", hint: "Green pigment" },
+      { text: "Which is NOT a nitrogenous base?", opts: ["Adenine", "Cytosine", "Thymine", "Ribose"], correct: 3, correctAns: "Ribose", explanation: "Ribose is sugar", cat: "Biochemistry", hint: "Sugar" },
+      { text: "Which organ filters blood?", opts: ["Liver", "Kidney", "Heart", "Lung"], correct: 1, correctAns: "Kidney", explanation: "Kidney filters waste", cat: "Human Physiology", hint: "Nephron" },
+      { text: "Which process forms gametes?", opts: ["Mitosis", "Meiosis", "Binary fission", "Budding"], correct: 1, correctAns: "Meiosis", explanation: "Produces haploid cells", cat: "Cell Division", hint: "Reduction division" },
+      { text: "Which gas is released during photosynthesis?", opts: ["CO", "O", "N", "CH"], correct: 1, correctAns: "O", explanation: "Oxygen released", cat: "Plant Physiology", hint: "By-product" },
+      { text: "Which is a vector in gene cloning?", opts: ["Plasmid", "Ribosome", "DNA polymerase", "Ligase"], correct: 0, correctAns: "Plasmid", explanation: "Plasmids carry gene", cat: "Biotechnology", hint: "Carrier DNA" },
+      { text: "Which organism fixes nitrogen?", opts: ["E. coli", "Rhizobium", "Amoeba", "Paramecium"], correct: 1, correctAns: "Rhizobium", explanation: "Symbiotic nitrogen fixation", cat: "Microbiology", hint: "Root nodules" },
+      { text: "Which part of brain controls balance?", opts: ["Cerebrum", "Cerebellum", "Medulla", "Hypothalamus"], correct: 1, correctAns: "Cerebellum", explanation: "Balance & posture", cat: "Neural Control", hint: "Coordination" },
+      { text: "Assertion: Photorespiration decreases efficiency. Reason: It consumes O and releases CO.", opts: ["Both true, reason correct", "Both true, reason incorrect", "A true, R false", "Both false"], correct: 0, correctAns: "Both true, reason correct", explanation: "Reduces photosynthetic output", cat: "Plant Physiology", hint: "Wasteful process" },
+      { text: "Which enzyme fixes CO in C3 plants?", opts: ["PEP carboxylase", "Rubisco", "ATP synthase", "NADP reductase"], correct: 1, correctAns: "Rubisco", explanation: "Rubisco fixes CO", cat: "Plant Physiology", hint: "Calvin cycle" },
+      { text: "Which type of RNA has anticodon?", opts: ["mRNA", "rRNA", "tRNA", "snRNA"], correct: 2, correctAns: "tRNA", explanation: "tRNA has anticodon loop", cat: "Molecular Biology", hint: "Adapter molecule" },
+      { text: "Which stage is longest in cell cycle?", opts: ["M phase", "G1", "S", "G2"], correct: 1, correctAns: "G1", explanation: "G1 longest", cat: "Cell Cycle", hint: "Growth phase" },
+      { text: "Which disease is viral?", opts: ["Tuberculosis", "Malaria", "AIDS", "Typhoid"], correct: 2, correctAns: "AIDS", explanation: "AIDS caused by virus", cat: "Human Health", hint: "HIV" },
+      { text: "Which plant hormone inhibits growth?", opts: ["Auxin", "Gibberellin", "ABA", "Cytokinin"], correct: 2, correctAns: "ABA", explanation: "ABA inhibits growth", cat: "Plant Hormones", hint: "Stress hormone" },
+      { text: "Which blood cells fight infection?", opts: ["RBC", "WBC", "Platelets", "Plasma"], correct: 1, correctAns: "WBC", explanation: "WBC defend body", cat: "Immunology", hint: "Immunity" },
+      { text: "Which molecule stores genetic info?", opts: ["Protein", "DNA", "Lipid", "Carbohydrate"], correct: 1, correctAns: "DNA", explanation: "DNA stores hereditary info", cat: "Genetics", hint: "Double helix" },
+      { text: "Which is homologous organ?", opts: ["Wings of bat & insect", "Forelimbs of human & whale", "Eye of octopus & human", "Gills & lungs"], correct: 1, correctAns: "Forelimbs of human & whale", explanation: "Different function, same origin", cat: "Evolution", hint: "Same origin" },
+      { text: "Which law explains independent assortment?", opts: ["Mendel's 1st law", "Mendel's 2nd law", "Hardy-Weinberg", "Darwin's theory"], correct: 1, correctAns: "Mendel's 2nd law", explanation: "Law of independent assortment", cat: "Genetics", hint: "Dihybrid cross" }
+    ];
+
+    const TOTAL_QS = FULL_QUESTION_SET.length;
+    
+    let appState = {
+      userName: localStorage.getItem('cuet2026_user') || '',
+      questions: FULL_QUESTION_SET,
+      answers: {},
+      markedSet: new Set(),
+      visitedSet: new Set(),
+      currentIdx: 0,
+      timeLeft: 60 * 60,
+      timerInterval: null,
+      testActive: false,
+      examSubmitted: false
+    };
+
+    function showLoading(msg) { 
+      document.getElementById('loadingMessage').innerText = msg; 
+      document.getElementById('loadingOverlay').classList.remove('hidden'); 
+    }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+    function showToast(title, icon='success', timer=1800) {
+      Swal.fire({ toast: true, position: 'top-end', icon, title, showConfirmButton: false, timer });
+    }
+    function updateAttemptStats() {
+      const att = Object.keys(appState.answers).length;
+      document.getElementById('attemptCount').innerText = att;
+      document.getElementById('unansweredCount').innerText = TOTAL_QS - att;
+      document.getElementById('trendMsg').innerText = att > 20 ? " Good pace" : " Keep going";
+    }
+
+    function persistLocal() {
+      if (!appState.testActive) return;
+      const save = {
+        answers: appState.answers,
+        marked: Array.from(appState.markedSet),
+        visited: Array.from(appState.visitedSet),
+        currentIdx: appState.currentIdx,
+        timeLeft: appState.timeLeft,
+        userName: appState.userName
+      };
+      localStorage.setItem('cuet_bio_progress_v2', JSON.stringify(save));
+    }
+    function loadSavedProgress() {
+      const saved = localStorage.getItem('cuet_bio_progress_v2');
+      if (saved) {
+        try {
+          const d = JSON.parse(saved);
+          if (d.answers && Object.keys(d.answers).length) {
+            appState.answers = d.answers;
+            appState.markedSet = new Set(d.marked);
+            appState.visitedSet = new Set(d.visited);
+            appState.currentIdx = d.currentIdx;
+            appState.timeLeft = d.timeLeft;
+            appState.userName = d.userName || appState.userName;
+            document.getElementById('resumeSection').classList.remove('hidden');
+          }
+        } catch(e) {}
+      }
+    }
+
+    function startTimerUI() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      appState.timerInterval = setInterval(() => {
+        if (!appState.testActive) return;
+        if (appState.timeLeft <= 0) {
+          clearInterval(appState.timerInterval);
+          finishExamAuto();
+        } else {
+          appState.timeLeft--;
+          const mins = Math.floor(appState.timeLeft / 60);
+          const secs = appState.timeLeft % 60;
+          document.getElementById('liveTimer').innerText = `${mins}:${secs.toString().padStart(2,'0')}`;
+          persistLocal();
+        }
+      }, 1000);
+    }
+
+    async function finishExamAuto() {
+      if (appState.testActive && !appState.examSubmitted) await submitMockExam();
+    }
+
+    function renderPaletteGrid() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      for (let i=0; i<TOTAL_QS; i++) {
+        const btn = document.createElement('div');
+        btn.className = 'pal-num';
+        btn.innerText = i+1;
+        if (appState.answers[i] !== undefined) btn.classList.add('pal-answered');
+        else if (appState.markedSet.has(i)) btn.classList.add('pal-marked');
+        else if (appState.visitedSet.has(i)) btn.classList.add('pal-visited');
+        if (i === appState.currentIdx) btn.classList.add('pal-current');
+        btn.onclick = () => { appState.currentIdx = i; renderCurrentQuestion(); };
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderCurrentQuestion() {
+      if (!appState.testActive) return;
+      const q = appState.questions[appState.currentIdx];
+      appState.visitedSet.add(appState.currentIdx);
+      document.getElementById('currentQno').innerText = appState.currentIdx+1;
+      document.getElementById('questionText').innerHTML = q.text;
+      document.getElementById('categoryBadge').innerHTML = q.cat;
+      const optsDiv = document.getElementById('optionsList');
+      optsDiv.innerHTML = '';
+      q.opts.forEach((opt, idx) => {
+        const optDiv = document.createElement('div');
+        optDiv.className = `option-item ${appState.answers[appState.currentIdx] === idx ? 'active-opt' : ''}`;
+        optDiv.innerHTML = `<div class="opt-letter">${String.fromCharCode(65+idx)}</div><div style="flex:1">${opt}</div>`;
+        optDiv.onclick = () => {
+          if (appState.testActive) {
+            appState.answers[appState.currentIdx] = idx;
+            renderCurrentQuestion();
+            updateAttemptStats();
+            showToast("Answer saved", "success", 600);
+          }
+        };
+        optsDiv.appendChild(optDiv);
+      });
+      renderPaletteGrid();
+      updateAttemptStats();
+      persistLocal();
+      const container = document.querySelector('#testPanel .question-panel');
+      let note = document.getElementById('lastQInstruction');
+      if (appState.currentIdx === TOTAL_QS-1) {
+        if (!note) {
+          note = document.createElement('div');
+          note.id = 'lastQInstruction';
+          note.className = 'instruction-note';
+          note.innerHTML = '<i class="fas fa-info-circle"></i>  Last question. Review & submit.';
+          container.appendChild(note);
+        }
+      } else if (note) note.remove();
+    }
+
+    function navigateQuestion(delta) {
+      let newIdx = appState.currentIdx + delta;
+      if (newIdx >= 0 && newIdx < TOTAL_QS) {
+        appState.currentIdx = newIdx;
+        renderCurrentQuestion();
+      } else showToast(delta>0 ? "Last question" : "First question", "info");
+    }
+
+    function showHint() {
+      if (!appState.testActive) return;
+      const q = appState.questions[appState.currentIdx];
+      Swal.fire({ title: ' Smart Hint', html: `<div style="text-align:left;"><p><strong>Q${appState.currentIdx+1}:</strong> ${q.text}</p><p><i class="fas fa-lightbulb" style="color:#d97706;"></i> ${q.hint}</p><p> ${q.cat}</p></div>`, icon: 'info' });
+    }
+    function jumpToUnanswered() { for (let i=0;i<TOTAL_QS;i++) if (appState.answers[i]===undefined) { appState.currentIdx=i; renderCurrentQuestion(); showToast(`Jumped to Q${i+1}`,"info"); return; } showToast("All answered!","success"); }
+    function jumpToMarked() { let markedArr=Array.from(appState.markedSet); if(!markedArr.length){showToast("No marked","info");return;} let next=markedArr.find(idx=>idx>appState.currentIdx); if(next===undefined) next=markedArr[0]; appState.currentIdx=next; renderCurrentQuestion(); showToast(`Marked Q${next+1}`,"info"); }
+    
+    async function submitScoreToBackend(score, correct, wrong, accuracy) { try { await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ name:appState.userName, score, correct, wrong, accuracy, testMode:'BIOLOGY_MOCK2_HARD', totalQuestions:TOTAL_QS }) }); } catch(e){} }
+    
+    function getDetailedPerformance() { let catStats={}, incorrectList=[]; for(let i=0;i<TOTAL_QS;i++){ const q=appState.questions[i], cat=q.cat; if(!catStats[cat]) catStats[cat]={total:0,correct:0,wrong:0,unattempted:0}; catStats[cat].total++; const userAns=appState.answers[i]; if(userAns!==undefined){ if(userAns===q.correct) catStats[cat].correct++; else{ catStats[cat].wrong++; incorrectList.push({qNo:i+1,question:q.text,userOption:q.opts[userAns],correctOption:q.correctAns,explanation:q.explanation,category:cat}); } } else catStats[cat].unattempted++; } return {catStats,incorrectList}; }
+    
+    function showSectionalAnalysis() { if(!appState.examSubmitted){showToast("Complete test first","warning");return;} const {catStats}=getDetailedPerformance(); let html=`<div style="max-height:70vh; overflow-y:auto;"><h3> Sectional Performance</h3>`; for(let [cat,s] of Object.entries(catStats)){ let acc=s.correct+s.wrong===0?0:((s.correct/(s.correct+s.wrong))*100).toFixed(1); html+=`<div style="background:#f1f5f9; border-radius:20px; padding:12px; margin-bottom:10px;"><strong>${cat}</strong> ${s.correct} ${s.wrong} ${s.unattempted} | Accuracy ${acc}%<div style="background:#cbd5e1; height:8px; border-radius:8px; margin-top:6px;"><div style="width:${acc}%; background:#10b981; height:8px; border-radius:8px;"></div></div></div>`; } html+=`<button id="closeAnalysisBtn" class="btn-block">Close</button></div>`; Swal.fire({ title:'Analytics', html, showConfirmButton:false, didRender:()=>document.getElementById('closeAnalysisBtn').addEventListener('click',()=>Swal.close()) }); }
+    function exportCSV(onlyWrong=false) { if(!appState.examSubmitted){showToast("Submit test first","error");return;} let rows=[["Q.No","Question","Your Answer","Correct","Status","Category","Explanation"]]; for(let i=0;i<TOTAL_QS;i++){ const q=appState.questions[i], userAnsIdx=appState.answers[i]; let userAnsText=userAnsIdx!==undefined?q.opts[userAnsIdx]:"Not Attempted"; let status=userAnsIdx===undefined?"Unanswered":(userAnsIdx===q.correct?"Correct":"Wrong"); if(onlyWrong && status!=="Wrong") continue; rows.push([i+1,q.text,userAnsText,q.correctAns,status,q.cat,q.explanation]); } let csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob=new Blob(["\uFEFF"+csv],{type:'text/csv;charset=utf-8;'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=onlyWrong?`Biology_Wrong_${appState.userName}.csv`:`Biology_Report_${appState.userName}.csv`; a.click(); URL.revokeObjectURL(a.href); showToast("Exported","success"); }
+    
+    async function submitMockExam() { if(!appState.testActive) return; showLoading("Evaluating..."); appState.testActive=false; appState.examSubmitted=true; clearInterval(appState.timerInterval); let correct=0,wrong=0; for(let i=0;i<TOTAL_QS;i++){ const ans=appState.answers[i]; if(ans!==undefined) ans===appState.questions[i].correct?correct++:wrong++; } const score=correct*5 - wrong*1; const accuracy=correct+wrong===0?0:((correct/(correct+wrong))*100).toFixed(1); await submitScoreToBackend(score,correct,wrong,accuracy); localStorage.removeItem('cuet_bio_progress_v2'); hideLoading(); showResultScreen(score,correct,wrong,accuracy); }
+    
+    function showResultScreen(score,correct,wrong,acc) { document.getElementById('testPanel').classList.add('hidden'); const resDiv=document.getElementById('resultPanel'); resDiv.classList.remove('hidden'); resDiv.innerHTML=`<div class="card-header"> Biology Scorecard (Hard Mock 2)</div><div style="padding:24px; text-align:center;"><div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;"><div><h3> Score</h3><span style="font-size:2.2rem;">${score}</span></div><div><h3> Correct</h3><span style="color:#10b981; font-size:1.8rem;">${correct}</span></div><div><h3> Wrong</h3><span style="color:#ef4444; font-size:1.8rem;">${wrong}</span></div><div><h3> Accuracy</h3><span style="font-size:1.8rem;">${acc}%</span></div></div><div class="action-row" style="margin-top:24px;"><button id="pdfReportBtn" class="action-btn primary-btn"> Score PDF</button><button id="sectionalAnalysisBtn" class="action-btn" style="background:#0f4e54;color:white;"> Sectional</button><button id="exportFullCsvBtn" class="action-btn"> Full CSV</button><button id="exportWrongCsvBtn" class="action-btn"> Wrong CSV</button><button id="leaderboardResultBtn" class="action-btn" style="background:#d97706;color:white;"> Leaderboard</button><button id="newTestBtn" class="action-btn"> New Test</button></div></div>`; document.getElementById('pdfReportBtn').onclick=()=>{ const {jsPDF}=window.jspdf; const doc=new jsPDF(); doc.setFontSize(16); doc.text(`CUET Biology Scorecard - ${appState.userName}`,20,20); doc.text(`Score: ${score}  |  Correct: ${correct}  |  Wrong: ${wrong}  |  Accuracy: ${acc}%`,20,40); doc.save(`Biology_Score_${appState.userName}.pdf`); }; document.getElementById('sectionalAnalysisBtn').onclick=()=>showSectionalAnalysis(); document.getElementById('exportFullCsvBtn').onclick=()=>exportCSV(false); document.getElementById('exportWrongCsvBtn').onclick=()=>exportCSV(true); document.getElementById('leaderboardResultBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('newTestBtn').onclick=()=>window.location.reload(); }
+    
+    async function fetchLeaderboard() { try { showLoading("Fetching leaderboard..."); const res=await fetch(`${APPS_SCRIPT_URL}?action=leaderboard`); if(!res.ok) throw new Error(); const data=await res.json(); hideLoading(); return Array.isArray(data)?data:[]; } catch(e){ hideLoading(); return [{ name:"Bio Topper", score:192 },{ name:"Riya Sharma", score:185 },{ name:"Aarav Mehta", score:179 }]; } }
+    async function renderLeaderboardModal() { let data=await fetchLeaderboard(); let html=`<div><h3> Biology Leaderboard 2026</h3><table style="width:100%"><tr><th>Rank</th><th>Name</th><th>Score</th></tr>`; data.slice(0,10).forEach((e,i)=>html+=`<tr><td>${i+1}</td><td>${e.name}</td><td>${e.score}</td></tr>`); html+=`</table><button id="closeLB" class="btn-block">Close</button></div>`; Swal.fire({ title:'', html, showConfirmButton:false, didRender:()=>document.getElementById('closeLB').addEventListener('click',()=>Swal.close()) }); }
+    
+    function init() {
+      const darkToggle=document.getElementById('darkModeToggle'); darkToggle.addEventListener('click',()=>{ document.body.classList.toggle('dark'); darkToggle.innerHTML=document.body.classList.contains('dark')?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>'; });
+      let touchStartX=0; document.addEventListener('touchstart',e=>touchStartX=e.changedTouches[0].screenX); document.addEventListener('touchend',e=>{ if(appState.testActive){ const diff=e.changedTouches[0].screenX-touchStartX; if(Math.abs(diff)>50) navigateQuestion(diff>0?-1:1); } });
+      document.getElementById('proceedToInstBtn').onclick=()=>{ const name=document.getElementById('candidateNameField').value.trim(); if(!name){showToast("Enter name","warning");return;} appState.userName=name; localStorage.setItem('cuet2026_user',name); document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${name}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.remove('hidden'); };
+      document.getElementById('confirmStartExam').onclick=()=>{ if(!appState.userName){showToast("Name required","error");return;} appState.testActive=true; appState.examSubmitted=false; appState.answers={}; appState.markedSet.clear(); appState.visitedSet.clear(); appState.currentIdx=0; appState.timeLeft=60*60; localStorage.removeItem('cuet_bio_progress_v2'); document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); startTimerUI(); renderCurrentQuestion(); updateAttemptStats(); };
+      document.getElementById('backToWelcomeBtn').onclick=()=>{ document.getElementById('welcomePanel').classList.remove('hidden'); document.getElementById('instructionsPanel').classList.add('hidden'); };
+      document.getElementById('prevQMobile').onclick=()=>navigateQuestion(-1); document.getElementById('nextQMobile').onclick=()=>navigateQuestion(1); document.getElementById('markReviewMobile').onclick=()=>{ if(appState.testActive){ appState.markedSet.add(appState.currentIdx); renderPaletteGrid(); showToast("Marked","info"); } }; document.getElementById('hintBtnMobile').onclick=()=>showHint(); document.getElementById('clearMobile').onclick=()=>{ if(appState.testActive){ delete appState.answers[appState.currentIdx]; renderCurrentQuestion(); updateAttemptStats(); showToast("Cleared","info"); } }; document.getElementById('saveAndNextMobile').onclick=()=>{ if(appState.answers[appState.currentIdx]!==undefined) navigateQuestion(1); else showToast("Select an option","error"); }; document.getElementById('finalSubmitTestBtn').onclick=()=>{ if(appState.testActive) Swal.fire({ title:"Submit?", text:"You cannot edit later.", icon:"question", showCancelButton:true }).then(r=>{ if(r.isConfirmed) submitMockExam(); }); }; document.getElementById('pauseSaveBtn').onclick=()=>{ persistLocal(); showToast("Progress saved","success"); }; document.getElementById('fullScreenBtn').onclick=()=>{ if(!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }; document.getElementById('quickNavBtn').onclick=()=>jumpToUnanswered(); document.getElementById('jumpMarkedBtn').onclick=()=>jumpToMarked(); document.getElementById('viewLiveLeaderboardBtn').onclick=()=>renderLeaderboardModal(); document.getElementById('quickStatsBtn').onclick=()=>Swal.fire("Stats",`Attempted: ${Object.keys(appState.answers).length}/40`,"info"); document.getElementById('dailyChallengeBtn').onclick=()=>Swal.fire("Daily Challenge","10 questions daily (coming soon)","info"); document.getElementById('resumeMockBtn').onclick=()=>{ const saved=localStorage.getItem('cuet_bio_progress_v2'); if(saved){ const d=JSON.parse(saved); appState.answers=d.answers; appState.markedSet=new Set(d.marked); appState.visitedSet=new Set(d.visited); appState.currentIdx=d.currentIdx; appState.timeLeft=d.timeLeft; appState.userName=d.userName||appState.userName; appState.testActive=true; appState.examSubmitted=false; document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName}`; document.getElementById('welcomePanel').classList.add('hidden'); document.getElementById('testPanel').classList.remove('hidden'); renderCurrentQuestion(); startTimerUI(); updateAttemptStats(); } else showToast("No saved progress","error"); };
+      document.addEventListener('keydown',e=>{ if(appState.testActive){ if(e.key==='ArrowLeft') navigateQuestion(-1); if(e.key==='ArrowRight') navigateQuestion(1); } });
+      loadSavedProgress(); if(appState.userName){ document.getElementById('headerNameDisplay').innerHTML=`<i class="fas fa-user"></i> ${appState.userName}`; document.getElementById('candidateNameField').value=appState.userName; }
+    }
+    init();
+  })();
+</script>
+</body>
+</html>
